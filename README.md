@@ -1,40 +1,109 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Notice Board
 
-## Getting Started
+A full-stack Notice Board application built for the Reno Platforms Web Development Assignment.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js 14 (Pages Router)
+- Prisma ORM
+- TiDB Cloud (MySQL)
+- Tailwind CSS
+
+## Features
+
+- Create Notice
+- View All Notices
+- Edit Notice
+- Delete Notice (with confirmation)
+- Server-side validation
+- Urgent notices displayed first
+- Responsive design for desktop and mobile
+- Data stored in TiDB Cloud using Prisma
+
+## Project Structure
+
+```
+components/
+lib/
+pages/
+  api/
+    notices/
+  notice/
+prisma/
+styles/
+```
+
+## How to Run Locally
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/rakeshgandamalla9010/notice-board.git
+```
+
+2. Go to the project
+
+```bash
+cd notice-board
+```
+
+3. Install dependencies
+
+```bash
+npm install
+```
+
+4. Create a `.env` file and add:
+
+```env
+DATABASE_URL=your_database_connection_string
+```
+
+5. Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+6. Push the schema
+
+```bash
+npx prisma db push
+```
+
+7. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Future Improvements
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+With more time, I would:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- Add user authentication
+- Upload images instead of using image URLs
+- Add search and category filters
+- Improve UI with notifications and loading states
+- Add pagination for large numbers of notices
 
-## Learn More
+## AI Usage
 
-To learn more about Next.js, take a look at the following resources:
+I used ChatGPT to:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Understand the project requirements
+- Learn Next.js Pages Router and Prisma
+- Generate and explain parts of the CRUD implementation
+- Debug errors during development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+I reviewed, integrated, tested, and modified the generated code before submission.
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Rakesh Gandamalla
