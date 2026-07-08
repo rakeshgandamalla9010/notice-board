@@ -1,0 +1,58 @@
+import prisma from "../../../lib/prisma";
+
+export default async function handler(req, res) {
+
+  if (req.method === "GET") {
+
+    const notices = await prisma.notice.findMany({
+      orderBy: [
+        { priority: "desc" },
+        { publishDate: "desc" }
+      ]
+    });
+
+    return res.status(200).json(notices);
+  }
+
+  if (req.method === "POST") {
+
+    const {
+      title,
+      body,
+      category,
+      priority,
+      publishDate,
+      image,
+    } = req.body;
+
+    // Server-side validation
+    if (!title || !body || !publishDate) {
+      return res.status(400).json({
+        message: "Title, body and publish date are required."
+      });
+    }
+
+    if (isNaN(new Date(publishDate).getTime())) {
+      return res.status(400).json({
+        message: "Invalid publish date."
+      });
+    }
+
+    const notice = await prisma.notice.create({
+      data: {
+        title,
+        body,
+        category,
+        priority,
+        publishDate: new Date(publishDate),
+        image,
+      }
+    });
+
+    return res.status(201).json(notice);
+  }
+
+  return res.status(405).json({
+    message: "Method Not Allowed"
+  });
+}
